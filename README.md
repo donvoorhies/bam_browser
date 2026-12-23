@@ -1,5 +1,5 @@
-# Bam Browser
-A minimal Android web browser in a single React Native file.
+# BAM Browser
+A Bare-Ass Minimal Android web browser in a single React Native file.
 
 ## Prompt
 
