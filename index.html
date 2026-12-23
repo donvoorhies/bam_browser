@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bam Browser: a minimal Android web browser in one file</title>
+<meta name="description" content="A minimal Android web browser written as a single React Native App.js, plus the prompt that builds it.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f3f6f9;--panel:#fff;--ink:#14202b;--line:#c5d0da;--a:#1f6fa8;--code:#e8eef4}
+@media (prefers-color-scheme:dark){:root{--bg:#111a22;--panel:#1a2631;--ink:#e6edf3;--line:#34465a;--a:#6bb6ee;--code:#0d141a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 Barlow,system-ui,sans-serif}
+main,footer{max-width:54rem;margin:auto;padding:0 1.25rem}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0 0 .6rem}
+h1{font-size:clamp(4rem,14vw,8rem)}
+h2{font-size:2.2rem}
+header{padding:4rem 0 2rem}
+header p{font-size:1.3rem;max-width:34rem}
+a{color:var(--a)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn{display:inline-block;padding:.7rem 1.2rem;border:2px solid var(--a);border-radius:4px;color:var(--a);font-weight:600;text-decoration:none;margin:0 .5rem .5rem 0}
+.btn.main{background:var(--a);color:var(--panel)}
+figure{margin:0}.phone{max-width:20rem;margin:2rem 0}.phone img{display:block;width:100%;height:auto;border:2px solid var(--line);border-radius:16px}figcaption{padding-top:.5rem;font-size:.95rem}
+section{padding-top:3.5rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:2rem}
+li{margin-bottom:.35rem}
+pre{position:relative;margin:0;padding:1.2rem;background:var(--code);border:1px solid var(--line);border-radius:8px;overflow-x:auto;font:.9rem/1.5 "JetBrains Mono",ui-monospace,monospace}
+button.copy{position:absolute;top:.5rem;right:.5rem;padding:.25rem .7rem;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);font:inherit;font-size:.85rem;cursor:pointer}
+.wrap{position:relative}
+footer{margin-top:4rem;padding-bottom:3rem;font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Bam Browser</h1>
+  <p>A minimal Android web browser in a single React Native file. Describe it in a prompt, build it, and you have a browser you understand.</p>
+  <a class="btn main" href="#prompt">Read the prompt</a>
+  <a class="btn" href="https://github.com/donvoorhies/bam_browser">View on GitHub</a>
+</header>
+
+<figure class="phone"><img src="images/screenshot.jpg" alt="Bam Browser on Android showing example.com, with an address bar, a Go! button and Forward, Back, History and Refresh buttons"><figcaption>Bam Browser showing example.com</figcaption></figure>
+
+<section>
+  <h2>What it does</h2>
+  <div class="cols">
+    <ul>
+      <li>Address bar with a Go button</li>
+      <li>Adds https:// when missing, and searches DuckDuckGo if the text doesn’t look like an address</li>
+      <li>Back, Forward, History and Refresh buttons</li>
+      <li>Back and Forward grey out when unavailable</li>
+    </ul>
+    <ul>
+      <li>Refresh turns into Stop while a page loads</li>
+      <li>The address bar follows the page you’re on</li>
+      <li>History is newest first, without duplicates, and kept only while the app runs</li>
+      <li>Android’s back button goes back a page</li>
+    </ul>
+  </div>
+  <p>No tabs, no bookmarks, no extras. It uses only <code>react-native-webview</code> and <code>react-native-safe-area-context</code>.</p>
+</section>
+
+<section id="prompt">
+  <h2>The prompt</h2>
+  <p>Give this to an AI coding assistant to generate <code>App.js</code>. If you attach the existing file, it should use it as is unless it fails to build.</p>
+  <div class="wrap">
+    <button class="copy" type="button" data-target="p1">Copy</button>
+<pre id="p1">Build a minimal Android-only web browser in React Native (no Expo),
+as a single App.js. Use only react-native-webview and
+react-native-safe-area-context. If I attach an App.js, use it as is
+unless it fails to build.
+
+Features:
+- Address bar with a Go button. Add https:// when missing, and search
+  DuckDuckGo if the text doesn't look like an address. Ignore empty input.
+- Back, Forward, History and Refresh buttons. Grey out Back and Forward
+  when unavailable. Refresh becomes Stop while loading.
+- The address bar follows the page I'm on.
+- History: newest first, no duplicates, tap to open, kept only while
+  the app is running.
+- Android's back button goes back a page.
+- No tabs, bookmarks or other extras.</pre>
+  </div>
+</section>
+
+<section>
+  <h2>Build and install on Linux</h2>
+  <p>You need JDK 17, Node.js 22.13 or later and the Android SDK in <code>~/Android/Sdk</code>. This assumes <code>App.js</code> is in <code>~/Downloads</code> and USB debugging is on. Get the file from the <a href="https://github.com/donvoorhies/bam_browser/blob/HEAD/App.js">repo</a>.</p>
+  <div class="wrap">
+    <button class="copy" type="button" data-target="p2">Copy</button>
+<pre id="p2">export ANDROID_HOME=$HOME/Android/Sdk
+mkdir -p ~/Projects &amp;&amp; cd ~/Projects
+npx @react-native-community/cli@latest init BamBrowser
+cd BamBrowser
+npm install react-native-webview react-native-safe-area-context
+rm App.tsx
+cp ~/Downloads/App.js .
+cd android
+./gradlew assembleRelease
+$ANDROID_HOME/platform-tools/adb install -r app/build/outputs/apk/release/app-release.apk</pre>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>The repo doesn’t currently include a licence file, so check with the author before reusing the code.</p>
+  <p>Provided as is, without warranty. Generated code can differ from run to run, so review and test your own build.</p>
+</footer>
+<script>
+document.querySelectorAll('button.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.dataset.target).textContent;
+    try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)},function(){b.textContent='Select and copy'})}catch(e){b.textContent='Select and copy'}
+  });
+});
+</script>
+</body>
+</html>
